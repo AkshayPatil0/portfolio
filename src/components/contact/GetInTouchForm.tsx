@@ -6,11 +6,7 @@ import { FormEventHandler, PropsWithChildren, useState } from "react";
 import { Send, Check, AlertCircle } from "react-feather";
 import { AnimatePresence, motion } from "framer-motion";
 
-export function GetInTouchForm({
-  submitData,
-}: {
-  submitData: (data: object) => Promise<boolean>;
-}) {
+export function GetInTouchForm({ accessKey }: { accessKey: string }) {
   const [success, setSuccess] = useState<boolean | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
@@ -19,9 +15,24 @@ export function GetInTouchForm({
     setIsLoading(true);
     const target = e.currentTarget;
     const formData = new FormData(target);
-    const data = Object.fromEntries(formData);
-    const success = await submitData(data);
-    setSuccess(success);
+    const body = {
+      ...Object.fromEntries(formData),
+      access_key: accessKey,
+    };
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(body),
+      });
+      const result = await response.json();
+      setSuccess(!!result.success);
+    } catch {
+      setSuccess(false);
+    }
     setIsLoading(false);
     target.reset();
     setTimeout(() => {

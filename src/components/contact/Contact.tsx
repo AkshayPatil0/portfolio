@@ -2,30 +2,15 @@ import { MainContainerLayout } from "../common/ui/layout";
 import { GetInTouchForm } from "./GetInTouchForm";
 
 export function Contact() {
-  async function SendMessageToMail(data: object) {
-    "use server";
+  const accessKey =
+    process.env.WEB_3_FORMS_API_KEY ??
+    process.env.NEXT_PUBLIC_WEB_3_FORMS_API_KEY ??
+    "";
 
-    const body = {
-      ...data,
-      access_key: process.env.WEB_3_FORMS_API_KEY,
-    };
-
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(body),
-    });
-
-    const result = await response.json();
-    return !!result.success;
-  }
   return (
     <MainContainerLayout as="section" id="contact">
       <div className="flex flex-col lg:flex-row lg:gap-20 xl:gap-32">
-        <GetInTouchForm submitData={SendMessageToMail} />
+        <GetInTouchForm accessKey={accessKey} />
         <div className="flex flex-col gap-4 lg:flex-1 lg:justify-center">
           <h2 className="text-3xl font-extrabold leading-relaxed lg:text-4xl xl:text-5xl">
             Let&apos;s

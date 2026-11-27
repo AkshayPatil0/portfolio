@@ -15,6 +15,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const website = process.env.WEBSITE?.replace(/\/$/, "") || "__WEBSITE_URL__";
+
   return (
     <html lang="en" className="bg-primary">
       <head>
@@ -44,9 +46,9 @@ export default function RootLayout({
         />
         <meta
           property="og:image"
-          content={`${process.env.WEBSITE}/image.png`}
+          content={`${website}/image.png`}
         />
-        <meta property="og:url" content={process.env.WEBSITE} />
+        <meta property="og:url" content={website} />
         <meta property="og:type" content="website" />
 
         <meta name="twitter:card" content="summary_large_image" />
@@ -60,7 +62,7 @@ export default function RootLayout({
         />
         <meta
           name="twitter:image"
-          content={`${process.env.WEBSITE}/image.png`}
+          content={`${website}/image.png`}
         />
         <script src="/env.js" defer />
       </head>

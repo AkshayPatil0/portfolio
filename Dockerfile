@@ -23,4 +23,4 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 80
 
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["/bin/sh", "-c", "printf 'window.__ENV__ = { WEB_3_FORMS_API_KEY: \"%s\" };\\n' \"${WEB_3_FORMS_API_KEY:-$NEXT_PUBLIC_WEB_3_FORMS_API_KEY}\" > /usr/share/nginx/html/env.js && exec nginx -g 'daemon off;'"]

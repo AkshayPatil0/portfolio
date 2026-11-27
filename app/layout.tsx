@@ -62,6 +62,7 @@ export default function RootLayout({
           name="twitter:image"
           content={`${process.env.WEBSITE}/image.png`}
         />
+        <script src="/env.js" defer />
       </head>
       <body className={cn(sora.className, "m-auto max-w-screen-2xl")}>
         {children}

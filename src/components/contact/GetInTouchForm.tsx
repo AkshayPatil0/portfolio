@@ -15,9 +15,16 @@ export function GetInTouchForm({ accessKey }: { accessKey: string }) {
     setIsLoading(true);
     const target = e.currentTarget;
     const formData = new FormData(target);
+    const resolvedAccessKey =
+      accessKey ||
+      (typeof window !== "undefined"
+        ? (window as Window & { __ENV__?: { WEB_3_FORMS_API_KEY?: string } })
+            .__ENV__?.WEB_3_FORMS_API_KEY
+        : "") ||
+      "";
     const body = {
       ...Object.fromEntries(formData),
-      access_key: accessKey,
+      access_key: resolvedAccessKey,
     };
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
